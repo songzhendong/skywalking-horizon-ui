@@ -56,6 +56,16 @@
         "tip": "Pro Minute neue Upstream-Anfragen (envoy_cluster_up_rq_incr)."
       },
       {
+        "id": "up_rq_time_percentile",
+        "title": "Upstream-Anfragezeit Perzentile (ms)",
+        "tip": "p50, p90 und p99 pro Minute aus upstream_rq_time je Cluster (envoy_cluster_up_rq_time_percentile)."
+      },
+      {
+        "id": "up_cx_connect_percentile",
+        "title": "Upstream-Verbindungszeit Perzentile (ms)",
+        "tip": "p50, p90 und p99 pro Minute aus upstream_cx_connect_ms je Cluster (envoy_cluster_up_cx_connect_percentile)."
+      },
+      {
         "id": "worker_threads_trend",
         "title": "Worker-Threads (aktuell vs. max)",
         "tip": "Genutzte gleichzeitige Worker-Threads vs. Fenster-Max (envoy_worker_threads / envoy_worker_threads_max).",

@@ -56,6 +56,16 @@
         "tip": "Nouvelles requêtes upstream par minute (envoy_cluster_up_rq_incr)."
       },
       {
+        "id": "up_rq_time_percentile",
+        "title": "Percentiles temps requête upstream (ms)",
+        "tip": "p50, p90 et p99 par minute sur le histogramme upstream_rq_time par cluster (envoy_cluster_up_rq_time_percentile)."
+      },
+      {
+        "id": "up_cx_connect_percentile",
+        "title": "Percentiles temps connexion upstream (ms)",
+        "tip": "p50, p90 et p99 par minute sur le histogramme upstream_cx_connect_ms par cluster (envoy_cluster_up_cx_connect_percentile)."
+      },
+      {
         "id": "worker_threads_trend",
         "title": "Worker threads (courant vs max)",
         "tip": "Worker threads concurrents utilisés vs max sur la fenêtre (envoy_worker_threads / envoy_worker_threads_max).",
