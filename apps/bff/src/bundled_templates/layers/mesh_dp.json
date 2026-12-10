@@ -155,6 +155,32 @@
         "format": "int"
       },
       {
+        "id": "up_rq_time_percentile",
+        "title": "Upstream Request Time Percentile (ms)",
+        "tip": "Per-cluster upstream request time p50, p90 and p99 per minute (envoy_cluster_up_rq_time_percentile from cluster upstream_rq_time histogram).",
+        "type": "line",
+        "unit": "ms",
+        "expressions": [
+          "relabels(envoy_cluster_up_rq_time_percentile{p='50,90,99'},p='50,90,99',percentile='50,90,99')"
+        ],
+        "span": 3,
+        "rowSpan": 2,
+        "format": "decimal"
+      },
+      {
+        "id": "up_cx_connect_percentile",
+        "title": "Upstream Connect Time Percentile (ms)",
+        "tip": "Per-cluster upstream connect time p50, p90 and p99 per minute (envoy_cluster_up_cx_connect_percentile from cluster upstream_cx_connect_ms histogram).",
+        "type": "line",
+        "unit": "ms",
+        "expressions": [
+          "relabels(envoy_cluster_up_cx_connect_percentile{p='50,90,99'},p='50,90,99',percentile='50,90,99')"
+        ],
+        "span": 3,
+        "rowSpan": 2,
+        "format": "decimal"
+      },
+      {
         "id": "worker_threads_trend",
         "title": "Worker Threads (current vs max)",
         "tip": "Concurrent worker threads in use vs the window max (envoy_worker_threads / envoy_worker_threads_max).",

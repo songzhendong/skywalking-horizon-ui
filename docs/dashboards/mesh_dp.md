@@ -56,6 +56,10 @@ For one selected sidecar (an Envoy instance). The dashboard opens with four sing
 
 - **Upstream Request Increase** — new upstream requests per minute (`envoy_cluster_up_rq_incr`).
 
+- **Upstream Request Time Percentile (ms)** — p50, p90 and p99 of cluster `upstream_rq_time` (`envoy_cluster_up_rq_time_percentile`).
+
+- **Upstream Connect Time Percentile (ms)** — p50, p90 and p99 of cluster `upstream_cx_connect_ms` (`envoy_cluster_up_cx_connect_percentile`).
+
 **Threads and memory**
 
 - **Worker Threads (current vs max)** — concurrent worker threads in use plotted against the window maximum, as **current** and **max** (`envoy_worker_threads`, `envoy_worker_threads_max`).
@@ -80,7 +84,7 @@ The MESH_DP dashboard is a pure consumer of what OAP reports — it invents no d
 
 - **Worker threads** — `envoy_worker_threads`, `envoy_worker_threads_max`.
 
-- **Upstream clusters** — `envoy_cluster_up_rq_active`, `envoy_cluster_up_cx_active`, `envoy_cluster_up_rq_pending_active`, `envoy_cluster_up_cx_incr`, `envoy_cluster_up_rq_incr`.
+- **Upstream clusters** — `envoy_cluster_up_rq_active`, `envoy_cluster_up_cx_active`, `envoy_cluster_up_rq_pending_active`, `envoy_cluster_up_cx_incr`, `envoy_cluster_up_rq_incr`, `envoy_cluster_up_rq_time_percentile`, `envoy_cluster_up_cx_connect_percentile`.
 
 - **Server connections** — `envoy_total_connections_used`, `envoy_parent_connections_used`.
 
