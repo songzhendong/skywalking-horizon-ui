@@ -56,6 +56,16 @@
         "tip": "분당 새 업스트림 요청 수입니다 (envoy_cluster_up_rq_incr)."
       },
       {
+        "id": "up_rq_time_percentile",
+        "title": "업스트림 요청 시간 백분위 (ms)",
+        "tip": "cluster별 upstream_rq_time 히스토그램의 분당 p50/p90/p99 (envoy_cluster_up_rq_time_percentile)."
+      },
+      {
+        "id": "up_cx_connect_percentile",
+        "title": "업스트림 연결 시간 백분위 (ms)",
+        "tip": "cluster별 upstream_cx_connect_ms 히스토그램의 분당 p50/p90/p99 (envoy_cluster_up_cx_connect_percentile)."
+      },
+      {
         "id": "worker_threads_trend",
         "title": "워커 스레드 (현재값 vs 최댓값)",
         "tip": "사용 중인 동시 워커 스레드와 윈도우 최댓값 비교입니다 (envoy_worker_threads / envoy_worker_threads_max).",
