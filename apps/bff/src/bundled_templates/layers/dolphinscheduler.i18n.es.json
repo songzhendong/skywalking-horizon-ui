@@ -1,0 +1,137 @@
+{
+  "alias": "DolphinScheduler",
+  "group": "Programador de flujos de trabajo",
+  "slots": {
+    "services": "Clústeres DolphinScheduler",
+    "instances": "Componentes"
+  },
+  "layer-header": {
+    "columns": [
+      {
+        "label": "Flujos en ejecución"
+      },
+      {
+        "label": "Tareas preparadas"
+      },
+      {
+        "label": "Tareas activas del Worker"
+      }
+    ]
+  },
+  "dashboards": {
+    "service": [
+      {
+        "id": "task_outcomes",
+        "title": "Éxito / fallo / timeout de tareas",
+        "tip": "Resultados de instancias de tarea por minuto (ds.task.instance.count por state).",
+        "expressionLabels": [
+          "éxito",
+          "fallo",
+          "timeout"
+        ]
+      },
+      {
+        "id": "workflow_outcomes",
+        "title": "Éxito / fallo de flujos",
+        "tip": "Resultados de instancias de flujo por minuto (ds.workflow.instance.count por state). Los totales pueden subcontar si se elimina una definición de flujo (Micrometer quita la serie).",
+        "expressionLabels": [
+          "éxito",
+          "fallo"
+        ]
+      },
+      {
+        "id": "task_dispatch",
+        "title": "Despacho / fallo / error de tareas",
+        "tip": "Despacho Master→Worker por minuto (ds.task.dispatch.*). En 3.2.2 por defecto estos contadores pueden no incrementarse.",
+        "expressionLabels": [
+          "despacho",
+          "fallo",
+          "error"
+        ]
+      },
+      {
+        "id": "commands_submit",
+        "title": "Comandos creados / envíos de flujo",
+        "tip": "Comandos de flujo creados e instancias enviadas por minuto (create.command.count; envío desde workflow.instance.count state=submit).",
+        "expressionLabels": [
+          "comandos creados",
+          "envío de flujo"
+        ]
+      }
+    ],
+    "instance": [
+      {
+        "id": "master_overload",
+        "title": "Sobrecarga Master",
+        "tip": "Eventos de sobrecarga del master por minuto (ds.master.overload.count)."
+      },
+      {
+        "id": "master_consume",
+        "title": "Comandos consumidos",
+        "tip": "Comandos consumidos por el master por minuto (ds.master.consume.command.count)."
+      },
+      {
+        "id": "master_failover_count",
+        "title": "Comprobaciones de failover",
+        "tip": "Comprobaciones de failover del planificador por minuto (ds.master.scheduler.failover.check.count)."
+      },
+      {
+        "id": "rpc_exceptions",
+        "title": "Excepciones RPC",
+        "tip": "Excepciones del cliente RPC síncrono por minuto (opcional; no expuesto en DolphinScheduler 3.2.2 por defecto)."
+      },
+      {
+        "id": "worker_load",
+        "title": "Tareas / cola / hilos activos del Worker",
+        "tip": "Carga del worker (tareas = tamaño de cola + hilos activos; ds.worker.execute.queue.size, ds.worker.active.execute.thread).",
+        "expressionLabels": [
+          "tareas",
+          "tamaño de cola",
+          "hilos activos"
+        ]
+      },
+      {
+        "id": "worker_utilization",
+        "title": "CPU / memoria JVM del Worker",
+        "tip": "CPU del sistema % y uso de memoria JVM % (ds.worker.cpu.usage, ds.worker.memory.usage).",
+        "expressionLabels": [
+          "uso CPU",
+          "memoria JVM"
+        ]
+      },
+      {
+        "id": "worker_free_memory",
+        "title": "Memoria libre del Worker",
+        "tip": "Memoria física libre en GiB (serie available / 100)."
+      },
+      {
+        "id": "worker_pressure",
+        "title": "Sobrecarga Worker / cola de envío llena",
+        "tip": "Sobrecarga (a menudo cero en 3.2.2) y cola de envío llena por minuto.",
+        "expressionLabels": [
+          "sobrecarga",
+          "cola llena"
+        ]
+      },
+      {
+        "id": "api_traffic",
+        "title": "Peticiones / respuestas API",
+        "tip": "Peticiones y respuestas del servidor API por minuto (ds.api.request.count, ds.api.response.count). La serie de respuestas suma todas las clases de estado (etiqueta code).",
+        "expressionLabels": [
+          "peticiones",
+          "respuestas"
+        ]
+      },
+      {
+        "id": "alert_pending",
+        "title": "Alertas pendientes",
+        "tip": "Profundidad de la cola de alertas pendientes (ds.alert.pending)."
+      },
+      {
+        "id": "alert_sends",
+        "title": "Envíos de alerta",
+        "tip": "Tasa de envío cuando ds.alert.send.count incrementa (a menudo cero en 3.2.2). Suma resultados (etiqueta status)."
+      }
+    ]
+  }
+}

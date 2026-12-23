@@ -1,0 +1,137 @@
+{
+  "alias": "DolphinScheduler",
+  "group": "工作流调度",
+  "slots": {
+    "services": "DolphinScheduler 集群",
+    "instances": "组件"
+  },
+  "layer-header": {
+    "columns": [
+      {
+        "label": "运行中工作流"
+      },
+      {
+        "label": "已就绪任务"
+      },
+      {
+        "label": "Worker 活跃任务"
+      }
+    ]
+  },
+  "dashboards": {
+    "service": [
+      {
+        "id": "task_outcomes",
+        "title": "任务成功 / 失败 / 超时",
+        "tip": "按状态统计的任务实例结果（ds.task.instance.count）。",
+        "expressionLabels": [
+          "成功",
+          "失败",
+          "超时"
+        ]
+      },
+      {
+        "id": "workflow_outcomes",
+        "title": "工作流成功 / 失败",
+        "tip": "按状态统计的工作流实例结果（ds.workflow.instance.count）。删除工作流定义时 Micrometer 会移除时间序列，集群合计可能少计。",
+        "expressionLabels": [
+          "成功",
+          "失败"
+        ]
+      },
+      {
+        "id": "task_dispatch",
+        "title": "任务下发 / 失败 / 错误",
+        "tip": "Master→Worker 每分钟下发（ds.task.dispatch.*）。DolphinScheduler 3.2.2 默认可能不累加这些计数器。",
+        "expressionLabels": [
+          "下发",
+          "失败",
+          "错误"
+        ]
+      },
+      {
+        "id": "commands_submit",
+        "title": "命令创建 / 工作流提交",
+        "tip": "每分钟创建的工作流命令与提交实例（create.command.count；提交来自 workflow.instance.count 的 state=submit）。",
+        "expressionLabels": [
+          "命令创建",
+          "工作流提交"
+        ]
+      }
+    ],
+    "instance": [
+      {
+        "id": "master_overload",
+        "title": "Master 过载",
+        "tip": "Master 每分钟过载事件数（ds.master.overload.count）。"
+      },
+      {
+        "id": "master_consume",
+        "title": "命令消费",
+        "tip": "Master 每分钟消费的命令数（ds.master.consume.command.count）。"
+      },
+      {
+        "id": "master_failover_count",
+        "title": "故障转移检查",
+        "tip": "Scheduler 每分钟故障转移检查次数（ds.master.scheduler.failover.check.count）。"
+      },
+      {
+        "id": "rpc_exceptions",
+        "title": "RPC 异常",
+        "tip": "同步 RPC 客户端每分钟异常数（可选；DolphinScheduler 3.2.2 默认不提供）。"
+      },
+      {
+        "id": "worker_load",
+        "title": "Worker 任务 / 队列 / 活跃线程",
+        "tip": "Worker 负载（任务数 = 队列长度 + 活跃线程；ds.worker.execute.queue.size、ds.worker.active.execute.thread）。",
+        "expressionLabels": [
+          "任务",
+          "队列大小",
+          "活跃线程"
+        ]
+      },
+      {
+        "id": "worker_utilization",
+        "title": "Worker CPU / JVM 内存",
+        "tip": "系统 CPU % 与 JVM 内存使用 %（ds.worker.cpu.usage、ds.worker.memory.usage）。",
+        "expressionLabels": [
+          "CPU 使用",
+          "JVM 内存"
+        ]
+      },
+      {
+        "id": "worker_free_memory",
+        "title": "Worker 可用内存",
+        "tip": "物理可用内存 GiB（available 序列 / 100）。"
+      },
+      {
+        "id": "worker_pressure",
+        "title": "Worker 过载 / 提交队列满",
+        "tip": "过载（3.2.2 上常为 0）与每分钟提交队列满次数。",
+        "expressionLabels": [
+          "过载",
+          "提交队列满"
+        ]
+      },
+      {
+        "id": "api_traffic",
+        "title": "API 请求 / 响应",
+        "tip": "API 服务每分钟请求与响应（ds.api.request.count、ds.api.response.count）；响应曲线为各 HTTP 状态类（code 标签）合计。",
+        "expressionLabels": [
+          "请求",
+          "响应"
+        ]
+      },
+      {
+        "id": "alert_pending",
+        "title": "告警待发送",
+        "tip": "待发送告警队列深度（ds.alert.pending）。"
+      },
+      {
+        "id": "alert_sends",
+        "title": "告警发送",
+        "tip": "ds.alert.send.count 递增时的发送速率（3.2.2 上常为 0）；按 status 标签合计。"
+      }
+    ]
+  }
+}

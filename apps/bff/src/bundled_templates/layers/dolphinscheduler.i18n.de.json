@@ -1,0 +1,137 @@
+{
+  "alias": "DolphinScheduler",
+  "group": "Workflow Scheduler",
+  "slots": {
+    "services": "DolphinScheduler clusters",
+    "instances": "Components"
+  },
+  "layer-header": {
+    "columns": [
+      {
+        "label": "Running Workflows"
+      },
+      {
+        "label": "Prepared Tasks"
+      },
+      {
+        "label": "Active Worker Tasks"
+      }
+    ]
+  },
+  "dashboards": {
+    "service": [
+      {
+        "id": "task_outcomes",
+        "title": "Task Success / Fail / Timeout",
+        "tip": "Task instance outcomes per minute (ds.task.instance.count by state).",
+        "expressionLabels": [
+          "success",
+          "fail",
+          "timeout"
+        ]
+      },
+      {
+        "id": "workflow_outcomes",
+        "title": "Workflow Success / Fail",
+        "tip": "Workflow instance outcomes per minute (ds.workflow.instance.count by state). Totals can under-count when a workflow definition is deleted (Micrometer series removed).",
+        "expressionLabels": [
+          "success",
+          "fail"
+        ]
+      },
+      {
+        "id": "task_dispatch",
+        "title": "Task Dispatch / Failure / Error",
+        "tip": "Master→Worker task dispatch per minute (ds.task.dispatch.*). Stock 3.2.2 may not increment these counters.",
+        "expressionLabels": [
+          "dispatch",
+          "failure",
+          "error"
+        ]
+      },
+      {
+        "id": "commands_submit",
+        "title": "Commands Created / Workflow Submit",
+        "tip": "Workflow commands created and instances submitted per minute (create.command.count; submit from workflow.instance.count state=submit).",
+        "expressionLabels": [
+          "commands created",
+          "workflow submit"
+        ]
+      }
+    ],
+    "instance": [
+      {
+        "id": "master_overload",
+        "title": "Master Overload",
+        "tip": "Master overload events per minute (ds.master.overload.count)."
+      },
+      {
+        "id": "master_consume",
+        "title": "Commands Consumed",
+        "tip": "Commands consumed by the master per minute (ds.master.consume.command.count)."
+      },
+      {
+        "id": "master_failover_count",
+        "title": "Failover Checks",
+        "tip": "Scheduler failover checks per minute (ds.master.scheduler.failover.check.count)."
+      },
+      {
+        "id": "rpc_exceptions",
+        "title": "RPC Exceptions",
+        "tip": "Sync RPC client exceptions per minute (optional; not exposed on stock DolphinScheduler 3.2.2)."
+      },
+      {
+        "id": "worker_load",
+        "title": "Worker Tasks / Queue / Active Threads",
+        "tip": "Worker load (tasks = queue size + active threads; ds.worker.execute.queue.size, ds.worker.active.execute.thread).",
+        "expressionLabels": [
+          "tasks",
+          "queue size",
+          "active threads"
+        ]
+      },
+      {
+        "id": "worker_utilization",
+        "title": "Worker CPU / JVM Memory",
+        "tip": "System CPU % and JVM memory usage % (ds.worker.cpu.usage, ds.worker.memory.usage).",
+        "expressionLabels": [
+          "cpu usage",
+          "jvm memory"
+        ]
+      },
+      {
+        "id": "worker_free_memory",
+        "title": "Worker Free Memory",
+        "tip": "Free physical memory in GiB (available series / 100)."
+      },
+      {
+        "id": "worker_pressure",
+        "title": "Worker Overload / Full Submit Queue",
+        "tip": "Overload (often zero on 3.2.2) and full submit queue per minute.",
+        "expressionLabels": [
+          "overload",
+          "full submit queue"
+        ]
+      },
+      {
+        "id": "api_traffic",
+        "title": "API Requests / Responses",
+        "tip": "API server requests and responses per minute (ds.api.request.count, ds.api.response.count). Response series sums all status classes (code tag).",
+        "expressionLabels": [
+          "requests",
+          "responses"
+        ]
+      },
+      {
+        "id": "alert_pending",
+        "title": "Alert Pending",
+        "tip": "Pending alert queue depth (ds.alert.pending)."
+      },
+      {
+        "id": "alert_sends",
+        "title": "Alert Sends",
+        "tip": "Send rate when ds.alert.send.count increments (often zero on 3.2.2). Sums outcomes (status tag)."
+      }
+    ]
+  }
+}
