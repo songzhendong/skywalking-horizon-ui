@@ -1,0 +1,137 @@
+{
+  "alias": "DolphinScheduler",
+  "group": "ワークフロースケジューラ",
+  "slots": {
+    "services": "DolphinScheduler クラスタ",
+    "instances": "コンポーネント"
+  },
+  "layer-header": {
+    "columns": [
+      {
+        "label": "実行中ワークフロー"
+      },
+      {
+        "label": "準備済みタスク"
+      },
+      {
+        "label": "Worker アクティブタスク"
+      }
+    ]
+  },
+  "dashboards": {
+    "service": [
+      {
+        "id": "task_outcomes",
+        "title": "タスク成功 / 失敗 / タイムアウト",
+        "tip": "タスクインスタンスの分あたり結果（state 別 ds.task.instance.count）。",
+        "expressionLabels": [
+          "成功",
+          "失敗",
+          "タイムアウト"
+        ]
+      },
+      {
+        "id": "workflow_outcomes",
+        "title": "ワークフロー成功 / 失敗",
+        "tip": "ワークフローインスタンスの分あたり結果（state 別 ds.workflow.instance.count）。ワークフロー定義削除で Micrometer シリーズが消えると合計が少なく出る場合があります。",
+        "expressionLabels": [
+          "成功",
+          "失敗"
+        ]
+      },
+      {
+        "id": "task_dispatch",
+        "title": "タスクディスパッチ / 失敗 / エラー",
+        "tip": "Master→Worker の分あたりディスパッチ（ds.task.dispatch.*）。3.2.2 デフォルトではカウンタが増えない場合があります。",
+        "expressionLabels": [
+          "ディスパッチ",
+          "失敗",
+          "エラー"
+        ]
+      },
+      {
+        "id": "commands_submit",
+        "title": "コマンド作成 / ワークフロー submit",
+        "tip": "分あたりのワークフローコマンド作成とインスタンス submit（create.command.count；submit は workflow.instance.count の state=submit）。",
+        "expressionLabels": [
+          "コマンド作成",
+          "ワークフロー submit"
+        ]
+      }
+    ],
+    "instance": [
+      {
+        "id": "master_overload",
+        "title": "Master 過負荷",
+        "tip": "分あたりの Master 過負荷イベント（ds.master.overload.count）。"
+      },
+      {
+        "id": "master_consume",
+        "title": "消費コマンド",
+        "tip": "Master が分あたり消費したコマンド数（ds.master.consume.command.count）。"
+      },
+      {
+        "id": "master_failover_count",
+        "title": "フェイルオーバー確認",
+        "tip": "分あたりのスケジューラフェイルオーバー確認（ds.master.scheduler.failover.check.count）。"
+      },
+      {
+        "id": "rpc_exceptions",
+        "title": "RPC 例外",
+        "tip": "同期 RPC クライアントの分あたり例外（任意；標準 3.2.2 では非公開）。"
+      },
+      {
+        "id": "worker_load",
+        "title": "Worker タスク / キュー / アクティブスレッド",
+        "tip": "Worker 負荷（タスク数 = キュー長 + アクティブスレッド；ds.worker.execute.queue.size、ds.worker.active.execute.thread）。",
+        "expressionLabels": [
+          "タスク",
+          "キューサイズ",
+          "アクティブスレッド"
+        ]
+      },
+      {
+        "id": "worker_utilization",
+        "title": "Worker CPU / JVM メモリ",
+        "tip": "システム CPU % と JVM メモリ使用率 %（ds.worker.cpu.usage、ds.worker.memory.usage）。",
+        "expressionLabels": [
+          "CPU 使用率",
+          "JVM メモリ"
+        ]
+      },
+      {
+        "id": "worker_free_memory",
+        "title": "Worker 空きメモリ",
+        "tip": "空き物理メモリ GiB（available 系列 / 100）。"
+      },
+      {
+        "id": "worker_pressure",
+        "title": "Worker 過負荷 / 送信キュー満杯",
+        "tip": "過負荷（3.2.2 では常に 0 のことあり）と分あたりの送信キュー満杯。",
+        "expressionLabels": [
+          "過負荷",
+          "キュー満杯"
+        ]
+      },
+      {
+        "id": "api_traffic",
+        "title": "API リクエスト / レスポンス",
+        "tip": "API サーバーの分あたりリクエストとレスポンス（ds.api.request.count、ds.api.response.count）。レスポンス系列は code タグのステータスクラスを合算。",
+        "expressionLabels": [
+          "リクエスト",
+          "レスポンス"
+        ]
+      },
+      {
+        "id": "alert_pending",
+        "title": "アラート待機",
+        "tip": "待機中アラートキュー深さ（ds.alert.pending）。"
+      },
+      {
+        "id": "alert_sends",
+        "title": "アラート送信",
+        "tip": "ds.alert.send.count が増えるときの送信レート（3.2.2 では 0 のことあり）。status タグの結果を合算。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "key": "DOLPHINSCHEDULER",
+  "alias": "DolphinScheduler",
+  "group": "Workflow Scheduler",
+  "color": "var(--sw-cyan)",
+  "documentLink": "https://skywalking.apache.org/docs/main/next/en/setup/backend/backend-dolphinscheduler-monitoring/",
+  "aliases": {
+    "services": "DolphinScheduler clusters",
+    "instances": "Components"
+  },
+  "components": {
+    "service": true,
+    "instances": true,
+    "endpoints": false,
+    "topology": false,
+    "traces": false,
+    "logs": false
+  },
+  "layer-header": {
+    "orderBy": "runningWorkflows",
+    "columns": [
+      {
+        "metric": "runningWorkflows",
+        "label": "Running Workflows",
+        "mqe": "meter_dolphinscheduler_workflow_instance_running",
+        "aggregation": "sum"
+      },
+      {
+        "metric": "preparedTasks",
+        "label": "Prepared Tasks",
+        "mqe": "meter_dolphinscheduler_task_prepared",
+        "aggregation": "sum"
+      },
+      {
+        "metric": "activeWorkerTasks",
+        "label": "Active Worker Tasks",
+        "mqe": "meter_dolphinscheduler_worker_active_execute_thread",
+        "aggregation": "sum"
+      }
+    ]
+  },
+  "dashboards": {
+    "service": [
+      {
+        "id": "task_outcomes",
+        "title": "Task Success / Fail / Timeout",
+        "tip": "Task instance outcomes per minute (ds.task.instance.count by state).",
+        "type": "line",
+        "unit": "/min",
+        "expressions": [
+          "meter_dolphinscheduler_task_success_count",
+          "meter_dolphinscheduler_task_fail_count",
+          "meter_dolphinscheduler_task_timeout_count"
+        ],
+        "expressionLabels": [
+          "success",
+          "fail",
+          "timeout"
+        ],
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "workflow_outcomes",
+        "title": "Workflow Success / Fail",
+        "tip": "Workflow instance outcomes per minute (ds.workflow.instance.count by state). Totals can under-count when a workflow definition is deleted (Micrometer series removed).",
+        "type": "line",
+        "unit": "/min",
+        "expressions": [
+          "meter_dolphinscheduler_workflow_success_count",
+          "meter_dolphinscheduler_workflow_fail_count"
+        ],
+        "expressionLabels": [
+          "success",
+          "fail"
+        ],
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "task_dispatch",
+        "title": "Task Dispatch / Failure / Error",
+        "tip": "Master→Worker task dispatch per minute (ds.task.dispatch.*). Stock 3.2.2 may not increment these counters.",
+        "type": "line",
+        "unit": "/min",
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_task_dispatch_count", "op": "exists" },
+        "expressions": [
+          "meter_dolphinscheduler_task_dispatch_count",
+          "meter_dolphinscheduler_task_dispatch_failure_count",
+          "meter_dolphinscheduler_task_dispatch_error_count"
+        ],
+        "expressionLabels": [
+          "dispatch",
+          "failure",
+          "error"
+        ],
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "commands_submit",
+        "title": "Commands Created / Workflow Submit",
+        "tip": "Workflow commands created and instances submitted per minute (create.command.count; submit from workflow.instance.count state=submit).",
+        "type": "line",
+        "unit": "/min",
+        "expressions": [
+          "meter_dolphinscheduler_workflow_create_command_count",
+          "meter_dolphinscheduler_workflow_instance_submit_count"
+        ],
+        "expressionLabels": [
+          "commands created",
+          "workflow submit"
+        ],
+        "span": 12,
+        "rowSpan": 2,
+        "format": "int"
+      }
+    ],
+    "instance": [
+      {
+        "id": "master_overload",
+        "title": "Master Overload",
+        "tip": "Master overload events per minute (ds.master.overload.count).",
+        "type": "line",
+        "unit": "/min",
+        "expressions": [
+          "meter_dolphinscheduler_instance_master_overload_count"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_master_overload_count", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "master_consume",
+        "title": "Commands Consumed",
+        "tip": "Commands consumed by the master per minute (ds.master.consume.command.count).",
+        "type": "line",
+        "unit": "/min",
+        "expressions": [
+          "meter_dolphinscheduler_instance_master_consume_command_count"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_master_consume_command_count", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "master_failover_count",
+        "title": "Failover Checks",
+        "tip": "Scheduler failover checks per minute (ds.master.scheduler.failover.check.count).",
+        "type": "line",
+        "unit": "/min",
+        "expressions": [
+          "meter_dolphinscheduler_instance_master_scheduler_failover_check_count"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_master_scheduler_failover_check_count", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "rpc_exceptions",
+        "title": "RPC Exceptions",
+        "tip": "Sync RPC client exceptions per minute (optional; not exposed on stock DolphinScheduler 3.2.2).",
+        "type": "line",
+        "unit": "/min",
+        "expressions": [
+          "meter_dolphinscheduler_instance_rpc_client_sync_request_exception_count"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_rpc_client_sync_request_exception_count", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "worker_load",
+        "title": "Worker Tasks / Queue / Active Threads",
+        "tip": "Worker load (tasks = queue size + active threads; ds.worker.execute.queue.size, ds.worker.active.execute.thread).",
+        "type": "line",
+        "expressions": [
+          "meter_dolphinscheduler_instance_worker_task",
+          "meter_dolphinscheduler_instance_worker_execute_queue_size",
+          "meter_dolphinscheduler_instance_worker_active_execute_thread"
+        ],
+        "expressionLabels": [
+          "tasks",
+          "queue size",
+          "active threads"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_worker_execute_queue_size", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "worker_utilization",
+        "title": "Worker CPU / JVM Memory",
+        "tip": "System CPU % and JVM memory usage % (ds.worker.cpu.usage, ds.worker.memory.usage).",
+        "type": "line",
+        "unit": "%",
+        "expressions": [
+          "meter_dolphinscheduler_instance_worker_cpu_usage",
+          "meter_dolphinscheduler_instance_worker_memory_usage"
+        ],
+        "expressionLabels": [
+          "cpu usage",
+          "jvm memory"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_worker_cpu_usage", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "decimal"
+      },
+      {
+        "id": "worker_free_memory",
+        "title": "Worker Free Memory",
+        "tip": "Free physical memory in GiB (available series / 100).",
+        "type": "line",
+        "unit": "GB",
+        "expressions": [
+          "meter_dolphinscheduler_instance_worker_memory_available/100"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_worker_cpu_usage", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "decimal"
+      },
+      {
+        "id": "worker_pressure",
+        "title": "Worker Overload / Full Submit Queue",
+        "tip": "Overload (often zero on 3.2.2) and full submit queue per minute.",
+        "type": "line",
+        "unit": "/min",
+        "expressions": [
+          "meter_dolphinscheduler_instance_worker_overload_count",
+          "meter_dolphinscheduler_instance_worker_full_submit_queue_count"
+        ],
+        "expressionLabels": [
+          "overload",
+          "full submit queue"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_worker_full_submit_queue_count", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "api_traffic",
+        "title": "API Requests / Responses",
+        "tip": "API server requests and responses per minute (ds.api.request.count, ds.api.response.count). Response series sums all status classes (code tag).",
+        "type": "line",
+        "unit": "/min",
+        "expressions": [
+          "meter_dolphinscheduler_instance_api_request_count",
+          "aggregate_labels(meter_dolphinscheduler_instance_api_response_count, sum)"
+        ],
+        "expressionLabels": [
+          "requests",
+          "responses"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_api_request_count", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "alert_pending",
+        "title": "Alert Pending",
+        "tip": "Pending alert queue depth (ds.alert.pending).",
+        "type": "line",
+        "expressions": [
+          "meter_dolphinscheduler_instance_alert_pending"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_alert_pending", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      },
+      {
+        "id": "alert_sends",
+        "title": "Alert Sends",
+        "tip": "Send rate when ds.alert.send.count increments (often zero on 3.2.2). Sums outcomes (status tag).",
+        "type": "line",
+        "unit": "/min",
+        "expressions": [
+          "aggregate_labels(meter_dolphinscheduler_instance_alert_send_count, sum)"
+        ],
+        "visibleWhen": { "kind": "mqe", "expression": "meter_dolphinscheduler_instance_alert_pending", "op": "exists" },
+        "span": 6,
+        "rowSpan": 2,
+        "format": "int"
+      }
+    ]
+  }
+}

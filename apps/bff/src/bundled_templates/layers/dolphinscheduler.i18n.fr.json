@@ -1,0 +1,137 @@
+{
+  "alias": "DolphinScheduler",
+  "group": "Planificateur de workflows",
+  "slots": {
+    "services": "Clusters DolphinScheduler",
+    "instances": "Composants"
+  },
+  "layer-header": {
+    "columns": [
+      {
+        "label": "Workflows en cours"
+      },
+      {
+        "label": "Tâches préparées"
+      },
+      {
+        "label": "Tâches Worker actives"
+      }
+    ]
+  },
+  "dashboards": {
+    "service": [
+      {
+        "id": "task_outcomes",
+        "title": "Succès / échec / timeout des tâches",
+        "tip": "Résultats d'instances de tâche par minute (ds.task.instance.count par state).",
+        "expressionLabels": [
+          "succès",
+          "échec",
+          "timeout"
+        ]
+      },
+      {
+        "id": "workflow_outcomes",
+        "title": "Succès / échec des workflows",
+        "tip": "Résultats d'instances de workflow par minute (ds.workflow.instance.count par state). Les totaux peuvent être sous-estimés si une définition de workflow est supprimée (série Micrometer retirée).",
+        "expressionLabels": [
+          "succès",
+          "échec"
+        ]
+      },
+      {
+        "id": "task_dispatch",
+        "title": "Dispatch / échec / erreur des tâches",
+        "tip": "Dispatch Master→Worker par minute (ds.task.dispatch.*). Sur 3.2.2 par défaut, ces compteurs peuvent ne pas s'incrémenter.",
+        "expressionLabels": [
+          "dispatch",
+          "échec",
+          "erreur"
+        ]
+      },
+      {
+        "id": "commands_submit",
+        "title": "Commandes créées / soumissions de workflow",
+        "tip": "Commandes de workflow créées et instances soumises par minute (create.command.count ; soumission depuis workflow.instance.count state=submit).",
+        "expressionLabels": [
+          "commandes créées",
+          "soumission workflow"
+        ]
+      }
+    ],
+    "instance": [
+      {
+        "id": "master_overload",
+        "title": "Surcharge Master",
+        "tip": "Événements de surcharge du master par minute (ds.master.overload.count)."
+      },
+      {
+        "id": "master_consume",
+        "title": "Commandes consommées",
+        "tip": "Commandes consommées par le master par minute (ds.master.consume.command.count)."
+      },
+      {
+        "id": "master_failover_count",
+        "title": "Contrôles de failover",
+        "tip": "Contrôles de failover du planificateur par minute (ds.master.scheduler.failover.check.count)."
+      },
+      {
+        "id": "rpc_exceptions",
+        "title": "Exceptions RPC",
+        "tip": "Exceptions client RPC synchrone par minute (optionnel ; non exposé sur DolphinScheduler 3.2.2 par défaut)."
+      },
+      {
+        "id": "worker_load",
+        "title": "Tâches / file / threads actifs du Worker",
+        "tip": "Charge du worker (tâches = taille de file + threads actifs ; ds.worker.execute.queue.size, ds.worker.active.execute.thread).",
+        "expressionLabels": [
+          "tâches",
+          "taille de file",
+          "threads actifs"
+        ]
+      },
+      {
+        "id": "worker_utilization",
+        "title": "CPU / mémoire JVM du Worker",
+        "tip": "CPU système % et utilisation mémoire JVM % (ds.worker.cpu.usage, ds.worker.memory.usage).",
+        "expressionLabels": [
+          "usage CPU",
+          "mémoire JVM"
+        ]
+      },
+      {
+        "id": "worker_free_memory",
+        "title": "Mémoire libre du Worker",
+        "tip": "Mémoire physique libre en GiB (série available / 100)."
+      },
+      {
+        "id": "worker_pressure",
+        "title": "Surcharge Worker / file de soumission pleine",
+        "tip": "Surcharge (souvent zéro sur 3.2.2) et file de soumission pleine par minute.",
+        "expressionLabels": [
+          "surcharge",
+          "file pleine"
+        ]
+      },
+      {
+        "id": "api_traffic",
+        "title": "Requêtes / réponses API",
+        "tip": "Requêtes et réponses du serveur API par minute (ds.api.request.count, ds.api.response.count). La série réponses somme toutes les classes de statut (étiquette code).",
+        "expressionLabels": [
+          "requêtes",
+          "réponses"
+        ]
+      },
+      {
+        "id": "alert_pending",
+        "title": "Alertes en attente",
+        "tip": "Profondeur de la file d'alertes en attente (ds.alert.pending)."
+      },
+      {
+        "id": "alert_sends",
+        "title": "Envois d'alerte",
+        "tip": "Débit d'envoi quand ds.alert.send.count s'incrémente (souvent zéro sur 3.2.2). Somme les résultats (étiquette status)."
+      }
+    ]
+  }
+}

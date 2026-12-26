@@ -1,0 +1,137 @@
+{
+  "alias": "DolphinScheduler",
+  "group": "워크플로 스케줄러",
+  "slots": {
+    "services": "DolphinScheduler 클러스터",
+    "instances": "컴포넌트"
+  },
+  "layer-header": {
+    "columns": [
+      {
+        "label": "실행 중 워크플로"
+      },
+      {
+        "label": "준비된 태스크"
+      },
+      {
+        "label": "Worker 활성 태스크"
+      }
+    ]
+  },
+  "dashboards": {
+    "service": [
+      {
+        "id": "task_outcomes",
+        "title": "태스크 성공 / 실패 / 타임아웃",
+        "tip": "분당 태스크 인스턴스 결과(state별 ds.task.instance.count).",
+        "expressionLabels": [
+          "성공",
+          "실패",
+          "타임아웃"
+        ]
+      },
+      {
+        "id": "workflow_outcomes",
+        "title": "워크플로 성공 / 실패",
+        "tip": "분당 워크플로 인스턴스 결과(state별 ds.workflow.instance.count). 워크플로 정의 삭제 시 Micrometer 시리즈가 제거되면 합계가 적게 나올 수 있습니다.",
+        "expressionLabels": [
+          "성공",
+          "실패"
+        ]
+      },
+      {
+        "id": "task_dispatch",
+        "title": "태스크 디스패치 / 실패 / 오류",
+        "tip": "분당 Master→Worker 디스패치(ds.task.dispatch.*). 3.2.2 기본 빌드에서는 카운터가 증가하지 않을 수 있습니다.",
+        "expressionLabels": [
+          "디스패치",
+          "실패",
+          "오류"
+        ]
+      },
+      {
+        "id": "commands_submit",
+        "title": "명령 생성 / 워크플로 submit",
+        "tip": "분당 생성된 워크플로 명령 및 submit된 인스턴스(create.command.count; submit은 workflow.instance.count state=submit).",
+        "expressionLabels": [
+          "명령 생성",
+          "워크플로 submit"
+        ]
+      }
+    ],
+    "instance": [
+      {
+        "id": "master_overload",
+        "title": "Master 과부하",
+        "tip": "분당 Master 과부하 이벤트(ds.master.overload.count)."
+      },
+      {
+        "id": "master_consume",
+        "title": "소비된 명령",
+        "tip": "Master가 분당 소비한 명령 수(ds.master.consume.command.count)."
+      },
+      {
+        "id": "master_failover_count",
+        "title": "장애 조치 검사",
+        "tip": "분당 스케줄러 장애 조치 검사(ds.master.scheduler.failover.check.count)."
+      },
+      {
+        "id": "rpc_exceptions",
+        "title": "RPC 예외",
+        "tip": "분당 동기 RPC 클라이언트 예외(선택; 기본 3.2.2에서는 미노출)."
+      },
+      {
+        "id": "worker_load",
+        "title": "Worker 태스크 / 큐 / 활성 스레드",
+        "tip": "Worker 부하(태스크 = 큐 크기 + 활성 스레드; ds.worker.execute.queue.size, ds.worker.active.execute.thread).",
+        "expressionLabels": [
+          "태스크",
+          "큐 크기",
+          "활성 스레드"
+        ]
+      },
+      {
+        "id": "worker_utilization",
+        "title": "Worker CPU / JVM 메모리",
+        "tip": "시스템 CPU % 및 JVM 메모리 사용률 %(ds.worker.cpu.usage, ds.worker.memory.usage).",
+        "expressionLabels": [
+          "CPU 사용률",
+          "JVM 메모리"
+        ]
+      },
+      {
+        "id": "worker_free_memory",
+        "title": "Worker 여유 메모리",
+        "tip": "여유 물리 메모리 GiB(available 시리즈 / 100)."
+      },
+      {
+        "id": "worker_pressure",
+        "title": "Worker 과부하 / 제출 큐 가득",
+        "tip": "과부하(3.2.2에서 종종 0)와 분당 제출 큐 가득 참.",
+        "expressionLabels": [
+          "과부하",
+          "큐 가득"
+        ]
+      },
+      {
+        "id": "api_traffic",
+        "title": "API 요청 / 응답",
+        "tip": "분당 API 서버 요청 및 응답(ds.api.request.count, ds.api.response.count). 응답 시리즈는 code 태그 상태 클래스를 합산.",
+        "expressionLabels": [
+          "요청",
+          "응답"
+        ]
+      },
+      {
+        "id": "alert_pending",
+        "title": "알림 대기",
+        "tip": "대기 중인 알림 큐 깊이(ds.alert.pending)."
+      },
+      {
+        "id": "alert_sends",
+        "title": "알림 전송",
+        "tip": "ds.alert.send.count 증가 시 전송률(3.2.2에서 종종 0). status 태그 결과를 합산."
+      }
+    ]
+  }
+}
