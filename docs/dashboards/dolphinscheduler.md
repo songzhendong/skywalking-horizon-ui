@@ -51,4 +51,4 @@ Widgets use **`visibleWhen`** on a backing meter so Master / Worker / API / Aler
 
 ## Requirements
 
-OAP must expose `meter_dolphinscheduler_*` and `meter_dolphinscheduler_instance_*`. Collector, MAL, and 3.2.2 caveats: [DolphinScheduler monitoring](https://skywalking.apache.org/docs/main/next/en/setup/backend/backend-dolphinscheduler-monitoring/).
+OAP must expose `meter_dolphinscheduler_*` and `meter_dolphinscheduler_instance_*`. Collector, MAL, and 3.2.2 caveats are documented in SkyWalking OAP at `docs/en/setup/backend/backend-dolphinscheduler-monitoring.md` (published on [skywalking.apache.org](https://skywalking.apache.org/) after release).
