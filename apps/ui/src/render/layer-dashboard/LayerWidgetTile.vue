@@ -129,6 +129,12 @@ function chipRows(w: DashboardWidget, res: DashboardWidgetResult | undefined): C
     r.labels.some((l) => l.value in (w.valueColors ?? {}) || l.value in (w.valueMap ?? {})),
   );
 }
+
+/** Line + showValue prints the unit on the big number; skip the header copy. */
+function headerUnitVisible(w: DashboardWidget): boolean {
+  if (w.type === 'line' && w.showValue && !props.compareMode) return false;
+  return true;
+}
 </script>
 
 <template>
@@ -163,10 +169,10 @@ function chipRows(w: DashboardWidget, res: DashboardWidgetResult | undefined): C
           <span>{{ t('records') }}</span>
         </span>
         <!-- Card widgets render the unit beneath the big value;
-             surfacing it here too is a duplicate. Other types
-             (line / top / record) need the unit hint here because
-             their bodies don't reprint it. -->
-        <span v-if="widget.unit && widget.type !== 'card'" class="unit">{{ widget.unit }}</span>
+             surfacing it here too is a duplicate. Line / top / record
+             widgets keep the unit here (top-right) so every chart card
+             is consistent — not on the y-axis. -->
+        <span v-if="widget.unit && widget.type !== 'card' && headerUnitVisible(widget)" class="unit">{{ widget.unit }}</span>
         <button
           v-if="(widget.type === 'top' || (widget.type === 'record' && compareMode)) && hasTopData(widget)"
           type="button"
@@ -229,6 +235,7 @@ function chipRows(w: DashboardWidget, res: DashboardWidgetResult | undefined): C
           v-else-if="compareMode ? multiLineSeries(widget.id).length : result(widget.id)?.series?.length"
           :series="compareMode ? multiLineSeries(widget.id) : result(widget.id)!.series!"
           :unit="widget.unit"
+          :unit-in-card-header="Boolean(widget.unit)"
           :height="(widget.rowSpan ?? 1) * 110 - 50"
           :accent="widgetColor(widget)"
           :format="widget.format"

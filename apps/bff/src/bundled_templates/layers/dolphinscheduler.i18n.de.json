@@ -1,0 +1,127 @@
+{
+  "alias": "DolphinScheduler",
+  "group": "Workflow-Scheduler",
+  "slots": {
+    "services": "DolphinScheduler-Cluster",
+    "instances": "Komponenten"
+  },
+  "layer-header": {
+    "columns": [
+      {
+        "label": "Laufende Workflows"
+      },
+      {
+        "label": "Vorbereitete Tasks"
+      },
+      {
+        "label": "Aktive Worker-Tasks"
+      }
+    ]
+  },
+  "dashboards": {
+    "service": [
+      {
+        "id": "task_outcomes",
+        "title": "Task Erfolg / Fehler / Timeout",
+        "tip": "Task-Instanz-Ergebnisse pro Minute (ds.task.instance.count nach state).",
+        "expressionLabels": [
+          "Erfolg",
+          "Fehler",
+          "Timeout"
+        ]
+      },
+      {
+        "id": "workflow_outcomes",
+        "title": "Workflow Erfolg / Fehler",
+        "tip": "Workflow-Instanz-Ergebnisse pro Minute (ds.workflow.instance.count nach state). Summen können unterzählen, wenn eine Workflow-Definition gelöscht wird (Micrometer-Zeitreihe entfernt).",
+        "expressionLabels": [
+          "Erfolg",
+          "Fehler"
+        ]
+      },
+      {
+        "id": "commands_submit",
+        "title": "Befehle erstellt / Workflow-Submit",
+        "tip": "Erstellte Workflow-Befehle und eingereichte Instanzen pro Minute (create.command.count; Submit aus workflow.instance.count state=submit).",
+        "expressionLabels": [
+          "Befehle erstellt",
+          "Workflow-Submit"
+        ]
+      }
+    ],
+    "instance": [
+      {
+        "id": "master_overload",
+        "title": "Master-Überlastung",
+        "tip": "Master-Überlastungsereignisse pro Minute (ds.master.overload.count)."
+      },
+      {
+        "id": "master_consume",
+        "title": "Verbrauchte Befehle",
+        "tip": "Vom Master verbrauchte Befehle pro Minute (ds.master.consume.command.count)."
+      },
+      {
+        "id": "master_failover_count",
+        "title": "Failover-Prüfungen",
+        "tip": "Scheduler-Failover-Prüfungen pro Minute (ds.master.scheduler.failover.check.count)."
+      },
+      {
+        "id": "rpc_exceptions",
+        "title": "RPC-Ausnahmen",
+        "tip": "Synchrone RPC-Client-Ausnahmen pro Minute (optional; in DolphinScheduler 3.2.2 Standard nicht verfügbar)."
+      },
+      {
+        "id": "worker_load",
+        "title": "Worker-Tasks / Warteschlange / aktive Threads",
+        "tip": "Worker-Last (Tasks = Warteschlangengröße + aktive Threads; ds.worker.execute.queue.size, ds.worker.active.execute.thread).",
+        "expressionLabels": [
+          "Tasks",
+          "Warteschlangengröße",
+          "aktive Threads"
+        ]
+      },
+      {
+        "id": "worker_utilization",
+        "title": "Worker-CPU / JVM-Speicher",
+        "tip": "System-CPU % und JVM-Speichernutzung % (ds.worker.cpu.usage, ds.worker.memory.usage).",
+        "expressionLabels": [
+          "CPU-Nutzung",
+          "JVM-Speicher"
+        ]
+      },
+      {
+        "id": "worker_free_memory",
+        "title": "Freier Worker-Speicher",
+        "tip": "Freier physischer Speicher in GiB (available-Serie / 100)."
+      },
+      {
+        "id": "worker_pressure",
+        "title": "Worker-Überlastung / volle Submit-Warteschlange",
+        "tip": "Überlastung (auf 3.2.2 oft null) und volle Submit-Warteschlange pro Minute.",
+        "expressionLabels": [
+          "Überlastung",
+          "volle Submit-Warteschlange"
+        ]
+      },
+      {
+        "id": "api_traffic",
+        "title": "API-Anfragen / -Antworten",
+        "tip": "API-Server-Anfragen und -Antworten pro Minute (ds.api.request.count, ds.api.response.count). Antwortserie summiert alle Statusklassen (code-Tag).",
+        "expressionLabels": [
+          "Anfragen",
+          "Antworten"
+        ]
+      },
+      {
+        "id": "alert_pending",
+        "title": "Ausstehende Alerts",
+        "tip": "Tiefe der ausstehenden Alert-Warteschlange (ds.alert.pending)."
+      },
+      {
+        "id": "alert_sends",
+        "title": "Alert-Versand",
+        "tip": "Alert-Versand pro Minute, wenn ds.alert.send.count steigt (auf 3.2.2 oft null). Summiert Ergebnisse (status-Tag)."
+      }
+    ]
+  }
+}

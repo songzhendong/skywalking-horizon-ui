@@ -218,6 +218,7 @@ function loadingOrEmpty(w: DashboardWidget): string {
                 v-else-if="compare ? compare.lineSeries(w.id).length : resultOf(w)?.series?.length"
                 :series="compare ? compare.lineSeries(w.id) : resultOf(w)!.series!"
                 :unit="w.unit"
+                :unit-in-card-header="Boolean(w.unit)"
                 :height="chartHeight(w)"
                 :accent="host.widgetColor(w)"
                 :format="w.format"
