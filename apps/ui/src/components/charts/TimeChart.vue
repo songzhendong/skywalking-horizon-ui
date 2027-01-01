@@ -72,10 +72,14 @@ const props = withDefaults(
     sparkline?: boolean;
     /** Draw the line fainter — for when a number sits over it. */
     dim?: boolean;
+    /** Layer dashboard tiles print `widget.unit` in the card header; suppress
+     *  duplicate Y-axis / tooltip units only when this is set. */
+    unitInCardHeader?: boolean;
   }>(),
   {
     height: 180,
     accent: 'var(--sw-accent)',
+    unitInCardHeader: false,
   },
 );
 
@@ -291,9 +295,11 @@ function buildOption(): echarts.EChartsCoreOption {
         // and the numbers form one clean right-aligned column. The unit is
         // shown once in the header (not repeated on 22 rows), which also keeps
         // the value column narrow and unit-agnostic (MB / calls·min / ms / %).
-        const unitTag = props.unit
-          ? ` <span style="opacity:0.55;font-weight:400;">${escHtml(props.unit)}</span>`
-          : '';
+        // Card header carries the unit on layer tiles; chat/editor charts do not.
+        const unitTag =
+          props.unit && !props.unitInCardHeader
+            ? ` <span style="opacity:0.55;font-weight:400;">${escHtml(props.unit)}</span>`
+            : '';
         const rows = arr
           .map((p) => {
             const val =
@@ -355,10 +361,11 @@ function buildOption(): echarts.EChartsCoreOption {
      * When a legend is visible (multi-series charts) we drop the
      * axis name labels — they crowd against the legend chips and the
      * unit is already conveyed through the legend chip annotation
-     * (count (/min) / latency (ms) for dual-axis) or implicit for
-     * single-axis multi-series like relabeled percentiles. Bare
-     * single-series widgets keep the axis name since the legend is
-     * hidden there. */
+     * (count (/min) / latency (ms) for dual-axis) or the card header
+     * (`widget.unit` on layer dashboards). Bare single-series widgets
+     * with a widget-level unit also skip the axis name so the card
+     * header stays the single placement. Axis names remain only for
+     * single-series charts with no widget.unit (e.g. inspect views). */
     // One hidden axis per axis the series use: a series on axis 1 with no
     // axis 1 makes ECharts throw and the chart never renders.
     yAxis: props.sparkline ? Array.from(
@@ -377,10 +384,13 @@ function buildOption(): echarts.EChartsCoreOption {
       const legendVisible = props.series.length > 1;
       const rightUnit = props.series.find((s) => (s.yAxisIndex ?? 0) === 1)?.unit;
       const leftUnit = props.series.find((s) => (s.yAxisIndex ?? 0) === 0)?.unit ?? props.unit;
+      const unitInCardHeader = props.unitInCardHeader;
+      const leftAxisName =
+        legendVisible || unitInCardHeader ? '' : leftUnit ?? '';
       const axes: Record<string, unknown>[] = [
         {
           type: 'value',
-          name: legendVisible ? '' : leftUnit ?? '',
+          name: leftAxisName,
           // Right-align the unit so it sits directly above the (right-
           // aligned) tick labels at the axis line, not floating left of them.
           nameTextStyle: { color: '#64748b', fontSize: 9, align: 'right', padding: [0, 0, 0, 0] },
@@ -392,9 +402,11 @@ function buildOption(): echarts.EChartsCoreOption {
         },
       ];
       if (hasRight) {
+        const rightAxisName =
+          legendVisible || (unitInCardHeader && !rightUnit) ? '' : rightUnit ?? '';
         axes.push({
           type: 'value',
-          name: legendVisible ? '' : rightUnit ?? '',
+          name: rightAxisName,
           // Left-align over the right axis's (left-aligned) tick labels.
           nameTextStyle: { color: '#64748b', fontSize: 9, align: 'left' },
           nameGap: 8,
